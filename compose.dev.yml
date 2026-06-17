@@ -1,0 +1,39 @@
+services:
+  app:
+    container_name: astra-center-api-dev
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - '4002:4002'
+    volumes:
+      - .:/app
+      - /app/node_modules
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: development
+      PORT: 4002
+      MONGO_URI: mongodb://host.docker.internal:27017/astra
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    command: pnpm start:dev
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  redis_data:

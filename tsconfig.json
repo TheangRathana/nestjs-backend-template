@@ -1,0 +1,50 @@
+{
+  "compilerOptions": {
+    // ─── Module System ────────────────────────────────────────────────────────
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "resolvePackageJsonExports": true,
+
+    // ─── Target & Lib ─────────────────────────────────────────────────────────
+    "target": "ES2023",
+    "lib": ["ES2023"],
+
+    // ─── Emit ─────────────────────────────────────────────────────────────────
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "removeComments": true,
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "incremental": true,
+    "tsBuildInfoFile": "./dist/tsconfig.build.tsbuildinfo",
+    "noEmitOnError": true,
+
+    // ─── NestJS Decorators ────────────────────────────────────────────────────
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+
+    // ─── Module Interop ───────────────────────────────────────────────────────
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "isolatedModules": true,
+
+    // ─── Strict Checks ────────────────────────────────────────────────────────
+    "strictNullChecks": true,
+    "noImplicitAny": true,
+    "strictBindCallApply": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "useUnknownInCatchVariables": true,
+
+    // ─── Paths ────────────────────────────────────────────────────────────────
+    "paths": {
+      "src/*": ["./src/*"]
+    },
+
+    // ─── Misc ─────────────────────────────────────────────────────────────────
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  }
+}
